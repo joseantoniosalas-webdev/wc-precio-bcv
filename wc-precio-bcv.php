@@ -12,3 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// Constantes del plugin.
+define( 'WC_PRECIO_BCV_VERSION', '0.1.0' );
+define( 'WC_PRECIO_BCV_PATH', plugin_dir_path( __FILE__ ) );
