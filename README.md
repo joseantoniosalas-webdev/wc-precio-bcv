@@ -12,6 +12,7 @@ En desarrollo (v0.1.0)
 - Guardar la tasa en caché (transients de WordPress) para no consultar la fuente en cada visita.
 - Tasa manual de respaldo si la fuente no está disponible.
 - Mostrar el precio en bolívares en la ficha de producto.
+- Ajuste para mostrar u ocultar el precio en bolívares por producto.
 
 ## Requisitos
 
