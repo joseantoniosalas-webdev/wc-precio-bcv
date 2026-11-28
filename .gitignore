@@ -1,0 +1,17 @@
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Dependencias (se instalan, no se versionan)
+node_modules/
+vendor/
+
+# Logs
+*.log
+
+# Claves y configuración local: NUNCA al repositorio
+.env
