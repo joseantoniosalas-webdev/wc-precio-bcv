@@ -47,3 +47,36 @@ function wcpbcv_ajuste_tasa_manual( $settings ) {
 	return $settings;
 }
 add_filter( 'woocommerce_general_settings', 'wcpbcv_ajuste_tasa_manual' );
+
+
+/**
+ * Muestra el precio en bolívares debajo del precio del producto.
+ */
+function wcpbcv_mostrar_precio_bolivares() {
+	global $product;
+
+	if ( ! $product instanceof WC_Product ) {
+		return;
+	}
+
+	$tasa   = (float) get_option( 'wcpbcv_tasa_manual', 0 );
+	$precio = (float) $product->get_price();
+
+	if ( $tasa <= 0 || $precio <= 0 ) {
+		return;
+	}
+
+	$precio_bs = $precio * $tasa;
+
+	printf(
+		'<p class="wcpbcv-precio-bs">%s</p>',
+		esc_html(
+			sprintf(
+				/* translators: %s: precio en bolívares */
+				__( 'Precio en bolívares: Bs. %s', 'wc-precio-bcv' ),
+				number_format_i18n( $precio_bs, 2 )
+			)
+		)
+	);
+}
+add_action( 'woocommerce_single_product_summary', 'wcpbcv_mostrar_precio_bolivares', 11 );
