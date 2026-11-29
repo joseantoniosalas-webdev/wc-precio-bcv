@@ -60,7 +60,7 @@ function wcpbcv_mostrar_precio_bolivares() {
 	}
 
 	$tasa   = (float) get_option( 'wcpbcv_tasa_manual', 0 );
-	$precio = (float) $product->get_price();
+	$precio = (float) wc_get_price_to_display( $product );
 
 	if ( $tasa <= 0 || $precio <= 0 ) {
 		return;
