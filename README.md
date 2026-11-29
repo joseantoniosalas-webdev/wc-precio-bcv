@@ -18,7 +18,7 @@ En desarrollo (v0.1.0)
 
 - WordPress 6.0 o superior
 - WooCommerce 8.0 o superior
-- PHP 8.0 o superior
+- PHP 8.1 o superior
 
 ## Instalación
 
